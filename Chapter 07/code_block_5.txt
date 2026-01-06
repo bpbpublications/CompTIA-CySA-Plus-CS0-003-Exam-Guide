@@ -1,0 +1,16 @@
+## LDAP authentication bypass: The following is the vulnerable code:
+
+1.String username = request.getParameter("username");
+2.String password = request.getParameter("password");
+3.String ldapSearchQuery = "(uid=" + username + ")";
+4.ldapConnection.authenticate(ldapSearchQuery, password);
+
+## Attack scenario: An attacker enters:
+## •	Username: *
+## •	Password: any_password
+
+## The following is the resulting LDAP query:
+1.(uid=*)
+
+## •	The * character is a wildcard that matches any entry.
+## •	The attacker successfully authenticates without knowing valid credentials.

@@ -1,0 +1,17 @@
+## Bypassing authentication via XPath manipulation - The following presents vulnerable code:
+
+1.String username = request.getParameter("username");
+2.String password = request.getParameter("password");
+3.String xpathExpression = "//users/user[username/text()='" + username + "' and password/text()='" + password + "']/role/text()";
+4.String role = (String) xpath.evaluate(xpathExpression, xmlDocument, XPathConstants.STRING);
+
+## Attack scenario: An attacker's input is as follows:
+## •	Username: ' or '1'='1
+## •	Password: ' or '1'='1
+
+## Resulting XPath expression:
+1.//users/user[username/text()='' or '1'='1' and password/text()='' or '1'='1']/role/text()
+
+## Explanation:
+## •	The manipulation makes the condition always true.
+## •	The attacker gains unauthorized access, possibly with elevated privileges.

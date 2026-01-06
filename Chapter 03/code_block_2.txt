@@ -1,0 +1,7 @@
+Authentication-Results: spf=pass (sender IP is 167.89.55.26) smtp.mailfrom=emailmkt.portalamazon.com; 
+dkim=pass (signature was verified) 
+header.d=portalamazon.com; 
+dmarc=bestguesspass 
+action=none 
+header.from=portalamazon.com; 
+compauth=pass reason=109

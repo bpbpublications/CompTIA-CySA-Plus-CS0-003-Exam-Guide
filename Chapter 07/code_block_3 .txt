@@ -1,0 +1,17 @@
+## Example 1: Authentication bypass, vulnerable code - The following snippet demonstrates vulnerable login logic that concatenates user input into a SQL query, enabling an authentication bypass via SQL injection:
+
+1.$username = $_POST['username'];
+2.$password = $_POST['password'];
+3.$que-ry = "SELECT * FROM users WHERE username = '$username' AND password = '$password'";
+4.$result = mysqli_query($conn, $query);
+
+## Attack scenario: An attacker's input is as follows:
+## •	Username: admin' --
+## •	Password: anything
+## Resulting SQL query is as follows:
+
+1. SELECT * FROM users WHERE username = 'admin' --' AND password = 'anything'
+
+## Explanation:
+## •	The sequence comments out the rest of the SQL query.
+## •	The password verification is bypassed, granting access as the 'admin' user.

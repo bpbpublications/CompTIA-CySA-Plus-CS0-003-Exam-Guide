@@ -1,0 +1,22 @@
+## First things first is the correct FastCGI configuration. We have to make sure that the fastcgi_param SCRIPT_FILENAME directive is correctly configured to avoid path injection, as shown:
+
+1.location ~ \.php$ {
+2.    include fastcgi_params;
+3.    fastcgi_pass 127.0.0.1:9000;
+4.    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+5.    fastcgi_param PATH_INFO $fastcgi_path_info;
+6.}
+
+## We must also create and configure our example of NGINX server with restrictive permis-sions, as in this example:
+1.chmod -R 755 /var/www/html
+2.chown -R www-data:www-data /var/www/html
+
+## Input validation is also necessary to ensure that the files being uploaded to the application are legitimately the ones it expects through validation rules and configurations that can be used for this purpose. To complete our example, we cannot forget the segregation of direc-tories, which can be done through some security settings, as demonstrated:
+
+1.location /uploads/ {
+2.    alias /var/www/uploads/;
+3.    location ~ \.php$ {
+4.        return 403;
+5.    }
+6.}
+

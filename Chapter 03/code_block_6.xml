@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<catalog>
+   <book id="bk101">
+      <author>Flavio  Costa</author>
+      <title>CySA plus Exam Guide (CS0-003)</title>
+      <genre>Computer</genre>
+      <price>40</price>
+      <publish_date>2024-10-01</publish_date>
+      <description>Prepare for CompTIA CySA plus Exam.</description>
+   </book>
+</catalog>
